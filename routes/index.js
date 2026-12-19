@@ -7,12 +7,25 @@ const router =  Router();
 
 //POST ROUTES
 
-router.post('/login', passport.authenticate('local'), (req, res, next)=>{
+router.post('/login', passport.authenticate('local', {
+  failureRedirect: '/login-failure',
+  successRedirect: '/login-success'
+}));
 
-});
+router.post('/register',async (req, res, next)=>{
+  try{
+    const {salt, hash} = genPassword(req.body.password);
 
-router.post('/register', (req, res, next)=>{
-  
+    const newUser = await pool.query(
+      `INSERT INTO users (username, hash, salt) 
+      VALUES ($1, $2, $3) 
+      RETURNING *`, 
+      [req.body.username, hash, salt]
+    );
+    res.redirect('/login');
+  }catch(error){
+    next(error);
+  }
 });
 
 //GET ROUTES

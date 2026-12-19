@@ -25,11 +25,15 @@ app.use(session({
   saveUninitialized: true,
   store: sessionStore,
   cookie: {
-      maxAge: 1000 * 60 * 60 * 24 // Equals 1 day
+    maxAge: 1000 * 60 * 60 * 24 // Equals 1 day
   }
 }));
 
 require('./config/passport');
+
+//refresh middleware every single time we load a route
+app.use(passport.initialize()); 
+app.use(passport.session());
 
 app.use(router);
 

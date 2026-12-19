@@ -1,6 +1,6 @@
 const {Router} = require('express');
 const passport = require('passport');
-const passwordUtils = require('../lib/passwordUtils');
+const {genPassword} = require('../lib/passwordUtils');
 const pool = require('../db/pool');
 
 const router =  Router();
@@ -9,11 +9,11 @@ const router =  Router();
 
 router.post('/login', passport.authenticate('local'), (req, res, next)=>{
 
-})
+});
 
 router.post('/register', (req, res, next)=>{
-
-})
+  
+});
 
 //GET ROUTES
 

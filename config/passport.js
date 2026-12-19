@@ -3,10 +3,10 @@ const LocalStrategy = require('passport-local').Strategy;
 const pool = require('../db/pool');
 const { validPassword } = require('../lib/passwordUtils');
 
-const customFields = {
-  usernameField: 'uname',
-  passwordField: 'pw'
-};
+// const customFields = {
+//   usernameField: 'uname',
+//   passwordField: 'pw'
+// };
 
 const verifyCallback = async(username, password, done) =>{
   try{
@@ -31,8 +31,18 @@ const verifyCallback = async(username, password, done) =>{
 const strategy = new LocalStrategy(verifyCallback);
 
 passport.use(strategy);
-// passport.use(new LocalStrategy(
-//   async function(username, password, cb){
-    
-//   }
-// ));
+
+passport.serializeUser((user, done)=>{
+  done(null, user.id);
+});
+
+passport.deserializeUser(async (userId, done)=>{
+  try{
+    const result = await pool.query('SELECT * FROM users WHERE id = $1', [userId]);
+    const user = result.rows[0];
+    if(!user) return done(null, false);
+    done(null, user);
+  } catch(error){
+    done(error);
+  }
+})

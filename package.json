@@ -1,0 +1,23 @@
+{
+  "name": "passport-local-config",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "dev": "node --watch app.js"
+  },
+  "keywords": [],
+  "author": "Shreya Singh",
+  "license": "ISC",
+  "description": "to learn passport local configuration",
+  "dependencies": {
+    "connect-pg-simple": "^10.0.0",
+    "crypto": "^1.0.1",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.23.1"
+  }
+}

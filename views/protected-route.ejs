@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Protected Route</title>
+</head>
+<body>
+    <% if (isAuthenticated) { %>
+        <h1>You are authenticated</h1>
+        <p><a href="/logout">Logout and reload</a></p>
+    <% } else { %>
+        <h1>You are not authenticated</h1>
+        <p><a href="/login">Login</a></p>
+    <% } %>
+</body>
+</html>
